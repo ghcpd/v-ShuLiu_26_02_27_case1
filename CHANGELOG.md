@@ -1,5 +1,9 @@
 # PrettyTable 1.0.1 and newer
 
+- Added ``divider`` keyword to :meth:`add_rows` allowing a section boundary
+  to be drawn after the last row in a batch (previously only :meth:`add_row`
+  supported this).
+
 See GitHub Releases:
 
 - https://github.com/prettytable/prettytable/releases
