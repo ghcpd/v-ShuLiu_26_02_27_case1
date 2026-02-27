@@ -422,8 +422,20 @@ instance of the data in the `sort_by` column.
 #### Adding sections to a table
 
 You can divide your table into different sections using the `add_divider` method or
-`divider` argument . This will add a dividing line into the table under the row who has
-this field set. So we can set up a table like this:
+`divider` argument.  The latter is accepted by both :meth:`add_row` and the newer
+:meth:`add_rows` convenience method, allowing you to insert a divider after the last
+row of a batch:
+
+```python
+# individual rows
+table.add_row(["Foo", 1], divider=True)
+
+# or multiple rows at once
+table.add_rows([["Bar", 2], ["Baz", 3]], divider=True)
+```
+
+This will add a dividing line into the table under the row which has the flag set.
+So we can set up a table like this:
 
 ```python
 table = PrettyTable()

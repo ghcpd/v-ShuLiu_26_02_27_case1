@@ -1638,15 +1638,35 @@ class PrettyTable:
     # DATA INPUT METHODS         #
     ##############################
 
-    def add_rows(self, rows: Iterable[RowType]) -> None:
-        """Add rows to the table
+    def add_rows(self, rows: Iterable[RowType], *, divider: bool = False) -> None:
+        """Add multiple rows to the table.
+
+        The behaviour is identical to calling :meth:`add_row` repeatedly, except that
+        when ``divider=True`` a horizontal dividing line is drawn *after* the last
+        row of the batch.  This mirrors the existing ``divider`` keyword on
+        :meth:`add_row` but avoids the need to loop manually when adding several
+        rows at once.
+
+        ``divider`` is keyword-only and defaults to ``False``.
 
         Arguments:
 
-        rows - rows of data, should be an iterable of lists, each list with as many
-        elements as the table has fields"""
+        rows - rows of data; should be an iterable of lists, each list with as many
+               elements as the table has fields
+        divider - if ``True`` a section divider is placed immediately after the
+                  final row added by this call
+        """
+        # ``rows`` may be any iterable, so we don't assume we can take a len() in
+        # advance.  Add each row normally, then if the caller requested a divider
+        # and at least one row was added we adjust the flag on the final row.
+        added = False
         for row in rows:
             self.add_row(row)
+            added = True
+        if divider and added:
+            # ``add_row`` appends a ``False`` entry to ``_dividers`` by default,
+            # so simply flip the flag on the most recently added row.
+            self._dividers[-1] = True
 
     def add_row(self, row: RowType, *, divider: bool = False) -> None:
         """Add a row to the table
