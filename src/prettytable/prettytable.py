@@ -1638,15 +1638,26 @@ class PrettyTable:
     # DATA INPUT METHODS         #
     ##############################
 
-    def add_rows(self, rows: Iterable[RowType]) -> None:
-        """Add rows to the table
+    def add_rows(self, rows: Iterable[RowType], *, divider: bool = False) -> None:
+        """Add rows to the table.
 
         Arguments:
 
         rows - rows of data, should be an iterable of lists, each list with as many
-        elements as the table has fields"""
-        for row in rows:
-            self.add_row(row)
+            elements as the table has fields
+        divider - if True, add a divider line after the last row in this batch
+        """
+        it = iter(rows)
+        try:
+            first_row = next(it)
+        except StopIteration:
+            return
+
+        for row in it:
+            self.add_row(first_row)
+            first_row = row
+
+        self.add_row(first_row, divider=divider)
 
     def add_row(self, row: RowType, *, divider: bool = False) -> None:
         """Add a row to the table
