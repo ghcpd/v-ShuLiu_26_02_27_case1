@@ -1,3 +1,10 @@
+# PrettyTable Unreleased
+
+- Added `divider` keyword argument support to `add_rows()` method. You can now pass
+  `divider=True` to automatically draw a dividing line after the last row in a batch,
+  making it easier to organize tables into visual sections without manually handling the
+  last row separately.
+
 # PrettyTable 1.0.1 and newer
 
 See GitHub Releases:

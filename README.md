@@ -422,7 +422,7 @@ instance of the data in the `sort_by` column.
 #### Adding sections to a table
 
 You can divide your table into different sections using the `add_divider` method or
-`divider` argument . This will add a dividing line into the table under the row who has
+`divider` argument. This will add a dividing line into the table under the row who has
 this field set. So we can set up a table like this:
 
 ```python
@@ -436,6 +436,27 @@ table.add_row(["Hobart", 1357, 205556, 619.5], divider=True)
 table.add_row(["Melbourne", 1566, 3806092, 646.9])
 table.add_row(["Perth", 5386, 1554769, 869.4])
 table.add_row(["Sydney", 2058, 4336374, 1214.8])
+```
+
+You can also use the `divider` argument with `add_rows` to add a dividing line after the
+last row in a batch:
+
+```python
+table = PrettyTable()
+table.field_names = ["City name", "Area", "Population", "Annual Rainfall"]
+table.add_rows(
+    [
+        ["Adelaide", 1295, 1158259, 600.5],
+        ["Brisbane", 5905, 1857594, 1146.4],
+    ],
+    divider=True
+)
+table.add_rows(
+    [
+        ["Darwin", 112, 120900, 1714.7],
+        ["Hobart", 1357, 205556, 619.5],
+    ]
+)
 ```
 
 to get a table like this:
