@@ -28,6 +28,7 @@ See GitHub Releases:
 - Added `from_json` and `get_json_string` to PrettyTable.
 - Fixed `PLAIN_COLUMN` to `PLAIN_COLUMNS` in README.
 - Added Markdown and Org mode styles.
+- Added support for passing `divider=True` to `add_rows()` to draw a divider line after the last row in a batch.
 
 # PrettyTable 0.7 - Feb 17, 2013
 

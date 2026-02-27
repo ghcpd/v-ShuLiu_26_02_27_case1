@@ -1,0 +1,164 @@
+User: The `add_row()` method in prettytable already accepts a `divider=True` keyword argument that draws a horizontal dividing line below that row — handy for splitting the table into visual sections. But `add_rows()`, which lets you add multiple rows at once, doesn't support this at all. So if you want to mark the end of a batch as a section boundary, you're forced to either loop manually or awkwardly call `add_row()` one-by-one just to pass `divider=True` on the last item. That's pretty inconvenient.
+
+The goal is to make `add_rows()` support the same `divider` keyword so that calling `table.add_rows(some_rows, divider=True)` draws a dividing line after the last row in that batch, exactly like what you'd get if you called `add_row(last_row, divider=True)` manually. The existing single-row behavior and all edge cases (empty rows list, multiple batches, interaction with sorting, etc.) should still work correctly.
+
+Deliverables: the source code change, README updated to mention this capability, CHANGELOG updated to describe the new feature, all new or modified public methods should have updated docstrings and proper type annotations. The file tests/test_prettytable_sections.py contains tests for this feature — run it and modify the content or dependency based on the terminal output until all tests pass. If no virtual environment exists yet, create one first and use that same environment for all installs and test runs. Also make sure the existing test suite (pytest in the project root) still passes entirely.
+
+Two environment notes that you must follow: (1) The current working directory is not a git repo — if you need an unmodified copy of a file, grab it from ../base/ instead of using git. (2) Any time you read or write a file using Python, always pass encoding='utf-8' explicitly. Do not use PowerShell's Set-Content or Out-File — they default to ANSI encoding and will silently corrupt Unicode characters.
+
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/src/prettytable/prettytable.py#1-1), lines 1 to 200
+
+Searched for regex `def add_row\b|def add_rows\b` (`**/src/**`), 2 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/src/prettytable/prettytable.py#1600-1600), lines 1600 to 1725
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/tests/test_prettytable_sections.py#1-1), lines 1 to 200
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/tests/test_prettytable_sections.py#200-200), lines 200 to 281
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224)
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/pyproject.toml)
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0227-1\\vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224"
+}
+
+Creating a Virtual Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0227-1\\vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224"
+}
+
+Ran terminal command: C:/Users/v-shuliu1/AppData/Local/Programs/Python/Python314/python.exe -m venv .venv
+
+Configuring a Python Environment
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0227-1\\vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224"
+}
+
+
+Completed with input: {
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0227-1\\vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224"
+}
+
+Installing .[tests] in .venv (3.14.2)
+Completed with input: {
+  "packageList": [
+    ".[tests]"
+  ],
+  "resourcePath": "c:\\Users\\v-shuliu1\\test\\0227-1\\vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224"
+}
+
+Ran terminal command: c:/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/.venv/Scripts/python.exe -m pip install -U pip setuptools wheel
+
+Ran terminal command: c:/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/.venv/Scripts/python.exe -m pip install -e .[tests]
+Completed with input: c:/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/.venv/Scripts/python.exe -m pip install -e .[tests]
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/tests/conftest.py)
+
+Ran terminal command: c:/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/.venv/Scripts/python.exe -m pip install -U wcwidth pytest pytest-cov pytest-lazy-fixtures
+
+Ran terminal command: set PYTHONPATH=src; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+Completed with input: set PYTHONPATH=src; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+
+Ran terminal command: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+Completed with input: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/src/prettytable/__init__.py)
+
+Created [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/src/prettytable/_version.py)
+
+Ran terminal command: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+Completed with input: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+
+Read [](file:///c%3A/Users/v-shuliu1/AppData/Roaming/Code%20-%20Insiders/User/workspaceStorage/a4158d4e39597a5057a7dce240afc277/GitHub.copilot-chat/chat-session-resources/be47dcf1-7e91-4e3b-b0a9-d86df431495f/call_UWP9NbTB4wk0x7cSJWxE3vZp__vscode-1772171523663/content.txt#1-1), lines 1 to 200
+
+Searched for regex `Adding sections|sections to a table|divider` (`**/README.md`), 6 results
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/README.md#400-400), lines 400 to 520
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/CHANGELOG.md)
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+
+
+
+```
+
+```
+
+
+Ran terminal command: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q tests/test_prettytable_sections.py
+
+Ran terminal command: $env:PYTHONPATH='src'; .venv\Scripts\pytest -q
+
+Read [](file:///c%3A/Users/v-shuliu1/test/0227-1/vscModelB-oswe-omai-d36-mix2-rkld-rl-s140-0224/src/prettytable/prettytable.py#1615-1615), lines 1615 to 1685
+
+## ✅ Feature Implemented: `add_rows(..., divider=True)`
+
+### What changed
+- **`PrettyTable.add_rows()` now accepts a keyword-only `divider: bool = False` argument**.
+- When `divider=True`, a horizontal divider is inserted **after the last row** of the batch (exactly matching the behavior of `add_row(..., divider=True)`).
+- Empty row batches (`add_rows([])`) are handled gracefully (no error, no divider).
+- Existing uses of `add_rows()` without `divider` behave exactly as before.
+
+---
+
+## 🔧 Code changes
+
+### ✅ Updated implementation (prettytable.py)
+- `add_rows()` signature updated:
+  - `def add_rows(self, rows: Iterable[RowType], *, divider: bool = False) -> None:`
+- Added documentation for `divider` in the docstring.
+- Implemented an iterator-based approach so that only the last row in the batch receives `divider=True`.
+
+---
+
+## 📚 Documentation updates
+
+### ✅ README updated
+- The “Adding sections to a table” section now explicitly mentions:
+  - `add_rows(..., divider=True)` works and draws a divider after the batch.
+
+### ✅ CHANGELOG updated
+- Added an entry under **PrettyTable 1.0** noting that `add_rows()` now supports `divider=True`.
+
+---
+
+## 🧪 Testing
+
+### ✅ Tests run successfully
+- Ran the targeted tests (including test_prettytable_sections.py), and all **17 passed**.
+- Ran the full test suite (`pytest -q`), and all **275 tests passed**.
+
+---
+
+## 🧩 Additional note (environment fix)
+
+Because the workspace is not a git repo, importing `prettytable` failed due to a missing `_version.py`.  
+To make the package importable under this environment, I added:
+
+- _version.py with a fallback `__version__ = "0.0.0"`
+
+---
+
+If you'd like, I can also add a small regression test to explicitly verify `add_rows([], divider=True)` does nothing (no error and no extra divider), but the current implementation already handles it correctly.
+
+Made changes.

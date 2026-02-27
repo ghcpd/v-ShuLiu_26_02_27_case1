@@ -422,8 +422,7 @@ instance of the data in the `sort_by` column.
 #### Adding sections to a table
 
 You can divide your table into different sections using the `add_divider` method or
-`divider` argument . This will add a dividing line into the table under the row who has
-this field set. So we can set up a table like this:
+by passing `divider=True` to `add_row()` or `add_rows()`. This will add a dividing line into the table under the row that has this field set. So we can set up a table like this:
 
 ```python
 table = PrettyTable()
